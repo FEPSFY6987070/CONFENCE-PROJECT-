@@ -262,5 +262,46 @@
     </p>
 
 </div>
+<!-- Automatic Word Count -->
 
+<hr>
+
+<p id="totalWordCount" style="font-family:Arial; font-size:18px; font-weight:bold; color:#203548;">
+    Total word count: 0
+</p>
+
+<script>
+
+    function displayWordCount(sectionId) {
+        const section = document.getElementById(sectionId);
+
+        if (!section) {
+            return 0;
+        }
+
+        const text = section.innerText.trim();
+
+        return text === "" ? 0 : text.split(/\s+/).length;
+    }
+
+    function displayTotalWordCount() {
+
+        const abstract = displayWordCount("Abstract_InText");
+        const introduction = displayWordCount("Introduction_InText");
+        const applications = displayWordCount("Applications_InText");
+        const analysis = displayWordCount("Analysis_InText");
+        const conclusion = displayWordCount("Conclusion_InText");
+
+        const total = abstract + introduction + applications
+                      + analysis + conclusion;
+
+        document.getElementById("totalWordCount").innerText =
+            "Total word count: " + total;
+    }
+
+    window.addEventListener("load", displayTotalWordCount);
+
+</script>
+
+<hr>
 <hr>
