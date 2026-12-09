@@ -331,3 +331,21 @@
 
 <hr>
 <hr>
+<!-- Automatic Date and Time Stamp -->
+
+<hr>
+
+<p id="timestamp" style="font-family:Arial; font-size:14px; color:#555555;"></p>
+
+<script>
+    function displayTimestamp() {
+        const now = new Date();
+
+        document.getElementById("timestamp").innerHTML =
+            "Page accessed on: " + now.toLocaleString("en-GB", {
+                timeZone: "Europe/London"
+            });
+    }
+
+    displayTimestamp();
+</script>
