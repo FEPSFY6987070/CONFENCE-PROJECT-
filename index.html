@@ -331,15 +331,18 @@
 
 <hr>
 <hr>
-<!-- Last Updated Timestamp -->
+<p>Last Modified Time: <span id="lastModified"></span></p>
 
-<hr>
-
-<p id="lastUpdated" style="font-family:Arial; font-size:14px; color:#555555;"></p>
+<button onclick="alert('Last Modified Time: ' + modifiedTime)">
+    Verify Last Modified Time
+</button>
 
 <script>
-    document.getElementById("lastUpdated").textContent =
-        "Last updated: " + new Date(document.lastModified).toLocaleString("en-GB");
+    var modifiedTime = new Date(document.lastModified)
+        .toLocaleString("en-GB");
+
+    document.getElementById("lastModified").textContent =
+        modifiedTime;
 </script>
 <h2 id="Presentation" style="color:#203548;">Presentation</h2>
 
